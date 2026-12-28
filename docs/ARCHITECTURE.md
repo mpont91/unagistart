@@ -21,6 +21,18 @@ go in `apps/` and share the same contract.
 **npm, not pnpm or yarn.** Consistent across projects (`npm ci`). No monorepo
 build tool (Turborepo, Nx) until build times justify one.
 
+**Node's toolchain, not Bun's.** Bun 1.5 can replace npm, ESLint, Prettier and
+`tsc`, and was tried in December 2026 on copies of two projects started from
+this template. It's faster, but saves only about 7 seconds per `make check`
+(format 3.6 s to 0.5 s, lint 3.7 s to 2.2 s, the API's types 2.9 s to 0.1 s),
+and `astro check` and `vue-tsc` stay as they are. It removes no dependency:
+`.astro` files still go to Prettier, and the Vue and Astro rules still need
+ESLint and its plugins. It also formatted one `.vue` file differently from
+Prettier. What the template adopts, every project inherits, so a few seconds
+don't pay for one more tool, days after its release. Worth another look when Bun
+covers Vue and Astro without ESLint and Prettier, or when format, lint and types
+take around 30 seconds.
+
 **`make` is the only entry point.** Every command, from the root, with a prefix
 per workspace (`make api/test`). The commands a project needs are discoverable
 in one place, the same in every project, and what runs in CI is what runs
