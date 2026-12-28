@@ -194,6 +194,9 @@ later out of caution.
 - **Node is the current LTS** (26), in `engines`, `.nvmrc` and the Dockerfile
   (`engine-strict` refuses another), and `@types/node` follows its major. When a
   new LTS lands, moving to it is part of the next update.
+- **Tools are watched too.** The owner wants to be on the latest, so an update
+  also goes through the table of newer tools in `docs/ARCHITECTURE.md`
+  ("Repository"): when one meets its condition, say so and propose the change.
 
 npm blocks dependencies' install scripts unless they are listed in
 `allowScripts` in the root `package.json` (Prisma's engines and esbuild today);

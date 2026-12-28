@@ -21,17 +21,24 @@ go in `apps/` and share the same contract.
 **npm, not pnpm or yarn.** Consistent across projects (`npm ci`). No monorepo
 build tool (Turborepo, Nx) until build times justify one.
 
-**Node's toolchain, not Bun's.** Bun 1.5 can replace npm, ESLint, Prettier and
-`tsc`, and was tried in December 2026 on copies of two projects started from
-this template. It's faster, but saves only about 7 seconds per `make check`
-(format 3.6 s to 0.5 s, lint 3.7 s to 2.2 s, the API's types 2.9 s to 0.1 s),
-and `astro check` and `vue-tsc` stay as they are. It removes no dependency:
-`.astro` files still go to Prettier, and the Vue and Astro rules still need
-ESLint and its plugins. It also formatted one `.vue` file differently from
-Prettier. What the template adopts, every project inherits, so a few seconds
-don't pay for one more tool, days after its release. Worth another look when Bun
-covers Vue and Astro without ESLint and Prettier, or when format, lint and types
-take around 30 seconds.
+**Node, npm, ESLint and Prettier stay; the newer tools are watched.** In
+December 2026 the alternatives were tried on copies of two projects started from
+this template. None is worth the change yet: what the template adopts, every
+project inherits and maintains.
+
+| Tool             | What was found                                                                                   | Look again when                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Oxfmt 0.85       | Formats the repo in 0.07 s (Prettier: 3.6 s), `.vue` and `.astro` included; changes 1 to 3 files | It reaches 1.0. The first candidate: it replaces Prettier on its own |
+| Bun 1.5, tooling | Saves 11 to 17 s per `make check`, API tests included; still needs ESLint and Prettier           | It covers Vue and Astro without them                                 |
+| Bun 1.5, the API | Every API test passes, in about half the time or less; 105 MB after load, against 173 MB on Node | It has a few months of releases; then try it in the demo first       |
+| Oxlint 1.100     | Not run. Its docs: only the `<script>` of a `.vue` file, not the template                        | It lints Vue templates                                               |
+| Vite+ 1          | Not run. Bundles Oxlint, Oxfmt and Vitest under one command                                      | Oxlint is adopted                                                    |
+| Biome            | Not run. Vue and Astro support reported as experimental                                          | That support is stable                                               |
+| pnpm             | Not run. Would only speed up installs                                                            | Installs become slow enough to bother                                |
+
+Moving the API to Bun also means rewriting `heap-watchdog.ts`, which relies on
+the fixed heap limit V8 reports (on Bun it changes as the program runs), and
+checking Sentry and the memory limit inside the container.
 
 **`make` is the only entry point.** Every command, from the root, with a prefix
 per workspace (`make api/test`). The commands a project needs are discoverable
