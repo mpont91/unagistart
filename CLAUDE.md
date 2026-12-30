@@ -226,7 +226,9 @@ migration notes, and — for a contract change — which app deploys first (see
 When a change completes an acceptance criterion, tick its box in the phase spec
 in the same PR. When a phase is done, update its status in `docs/ROADMAP.md`.
 
-**Don't commit or push unless asked.**
+**Don't commit or push unless asked.** After a push, look at CI
+(`.github/workflows/ci.yml`), which runs `make check` and `make e2e` on every
+push to `master` and every pull request.
 
 ## Ports and local config
 

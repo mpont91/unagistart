@@ -229,7 +229,10 @@ proxy hop as in production), so the limits per address don't add up across the
 suite.
 
 **Outside `make check`.** It needs the database, a browser and about a minute,
-so it's `make e2e`, run before a change to what a user sees is committed.
+so it's `make e2e`, run before a change to what a user sees is committed. CI
+(`.github/workflows/ci.yml`) runs both on every push to `master` and every pull
+request, side by side, with the `.env.example` files and a stand-in for Google's
+client id, which the web doesn't build without: neither needs a secret.
 
 ## Monitoring
 

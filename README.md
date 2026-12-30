@@ -29,6 +29,7 @@ from are in `docs/templates/`.
 | Web        | Astro (static) + Vue 3 islands + Tailwind 4, design tokens, dark-first, UI primitives, English and Spanish routes.    |
 | Monitoring | Sentry in the API and the web (nothing personal reported), heap watchdog, crash detection, Vercel Analytics.          |
 | Tests      | Unit tests, API integration tests against a real Postgres, Playwright end-to-end tests of every journey.              |
+| CI         | GitHub Actions on every push to `master` and every pull request: `make check` and `make e2e`.                         |
 | Deploy     | Docker Compose on a VPS behind Caddy (`make deploy`), migrations from a throwaway container; the web on Vercel.       |
 | Backups    | Nightly `pg_dump`, encrypted with `age`, to Backblaze B2; a failure raises a Sentry issue; `make api/restore`.        |
 | Docs       | `VISION`, `ROADMAP` and phase spec templates, the decision log, and a `CLAUDE.md` per app.                            |
