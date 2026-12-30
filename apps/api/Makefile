@@ -9,7 +9,7 @@ E2E_DATABASE_URL = postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@localhost:
 PSQL = docker compose exec -T db psql -U $(POSTGRES_USER) -v ON_ERROR_STOP=1
 
 .PHONY: dev check test e2e-server database build down logs deploy ssh grant-admin revoke-admin \
-	backup restore pull-db
+	backup restore use-restored pull-db
 
 dev:
 	docker compose up -d --wait db
@@ -63,6 +63,11 @@ backup:
 # .env.
 restore:
 	docker compose run --rm --build backup restore $(FILE)
+
+# The database `restore` left, in place of the live one, after asking. The live
+# one is kept as <POSTGRES_DB>_replaced.
+use-restored:
+	@NODE_ENV='$(NODE_ENV)' ./use-restored.sh '$(POSTGRES_DB)'
 
 deploy:
 	ssh $(SERVER_SSH) " \

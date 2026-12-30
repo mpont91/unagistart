@@ -137,6 +137,8 @@ restore() {
   psql -d "$target" -c 'SELECT
     (SELECT count(*) FROM "User") AS users,
     (SELECT max("createdAt") FROM "User") AS last_sign_up'
+  echo "restore: it's in $target, and the live database is as it was."
+  echo 'To use it instead of the live one: make api/use-restored'
 }
 
 case ${1:-nightly} in

@@ -314,6 +314,10 @@ proxy, and nothing else: everything the project runs there runs in a container.
 15. A restore drill, on your machine: `make api/restore`, then compare its
     counts with the admin panel's.
 
+**If production ever loses its data**, on the server: `make api/restore`, which
+leaves the backup beside the live database without touching it, and then
+`make api/use-restored`, which swaps them after asking.
+
 Every later deploy is `make deploy` for the API and a push for the web. Deploy
 the API first when the contract changes (see `apps/web/CLAUDE.md`).
 

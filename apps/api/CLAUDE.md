@@ -287,6 +287,7 @@ Everything goes through this app's `Makefile`; from the repo root, prefix with
 | `make pull-db`                      | Production's database in place of the local one (see "Copying production")    |
 | `make backup`                       | Take one off-site backup now, as the server does every night                  |
 | `make restore [FILE=…]`             | Restore a backup into `<POSTGRES_DB>_restore` (see "Backups")                 |
+| `make use-restored`                 | Put the restored database in place of the live one, after asking              |
 
 For anything else, call the tool directly: `npx prisma studio`,
 `npx prisma migrate dev --name <change>`.
@@ -492,30 +493,22 @@ rest of the stack.
 `FILE=daily/….dump.age` or `FILE=weekly/…`), asks for the private age key,
 restores it into `<POSTGRES_DB>_restore`, never the live database, and prints
 its count of users and its latest sign-up. Add the product's main tables to that
-query in `backup/backup.sh`. The key is pasted from the password manager and
-goes to `age` through a pipe: it's never written to a file, so restoring on the
-server doesn't leave it there.
+query in `backup/backup.sh`, and to the one in `use-restored.sh`. The key is
+pasted from the password manager and goes to `age` through a pipe: it's never
+written to a file, so restoring on the server doesn't leave it there.
 
 **A drill**, to prove the backups can be restored: on the owner's machine, run
 `make api/restore` and check the counts against the admin panel. The local
 database is left as it was; drop `<POSTGRES_DB>_restore` when done, or leave it.
 
 **A real restore**, when production has lost its data: on the server
-(`make ssh`), run `make api/restore` and check the counts. Then stop the API,
-swap the databases from the `postgres` database and start again. The variables
-are expanded inside the container, which has them from `.env`:
-
-```bash
-docker compose stop api
-docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d postgres \
-  -c "ALTER DATABASE \"$POSTGRES_DB\" RENAME TO \"${POSTGRES_DB}_broken\"" \
-  -c "ALTER DATABASE \"${POSTGRES_DB}_restore\" RENAME TO \"$POSTGRES_DB\""'
-make build
-```
-
-Drop `<POSTGRES_DB>_broken` once the service is back. If the server itself is
-gone, a new one needs the repo at `SERVER_PATH`, its `.env` and `make build`
-first; then restore on it the same way.
+(`make ssh`), run `make api/restore`, check the counts, and then
+`make api/use-restored`. It shows what the live database and the restored one
+hold, asks, stops the API, swaps them, applies the migrations the backup didn't
+have and starts it again. The live one is kept as `<POSTGRES_DB>_replaced`,
+never dropped: drop it once the service is back. If the server itself is gone, a
+new one needs the repo at `SERVER_PATH`, its `.env` and `make build` first; then
+restore on it the same way.
 
 Accounts deleted after the dump was taken come back with it, and nothing records
 which they were (see "Known loose ends").
