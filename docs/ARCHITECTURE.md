@@ -228,6 +228,15 @@ comes from an address of its own (`X-Forwarded-For`, read through one trusted
 proxy hop as in production), so the limits per address don't add up across the
 suite.
 
+**Every page is checked for accessibility**, with axe, Playwright's own
+recommendation: contrast, names, labels and roles, against WCAG 2.1 A and AA.
+It's what a machine can tell, not a full review: a page can pass and still be
+hard to use with a keyboard or a screen reader.
+
+**No retries in CI.** Playwright's example config runs a failed test again, up
+to twice; here a test that fails now and then is a bug, in the test or in the
+app, to be found.
+
 **Outside `make check`.** It needs the database, a browser and about a minute,
 so it's `make e2e`, run before a change to what a user sees is committed. CI
 (`.github/workflows/ci.yml`) runs both on every push to `master` and every pull

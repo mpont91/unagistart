@@ -130,13 +130,16 @@ const submit = useSubmit(
     <!-- After both ways in, since it applies to either. -->
     <p class="mt-4 text-xs text-muted">
       {{ t('register.legal.before') }}
-      <a :href="path('/terms')" class="text-primary-400 hover:text-primary-300">
+      <a
+        :href="path('/terms')"
+        class="text-primary-400 underline underline-offset-2 hover:text-primary-300"
+      >
         {{ t('legal.terms.title') }}
       </a>
       {{ t('register.legal.and') }}
       <a
         :href="path('/privacy')"
-        class="text-primary-400 hover:text-primary-300"
+        class="text-primary-400 underline underline-offset-2 hover:text-primary-300"
       >
         {{ t('legal.privacy.title') }}</a>.
     </p>

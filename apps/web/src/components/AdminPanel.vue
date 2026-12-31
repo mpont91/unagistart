@@ -163,7 +163,12 @@ function confirmPending() {
             size="small"
             class="w-56"
           />
-          <Button type="submit" variant="secondary" size="small">
+          <Button
+            type="submit"
+            variant="secondary"
+            size="small"
+            :aria-label="t('admin.users.search')"
+          >
             <Search class="size-4" />
           </Button>
         </form>

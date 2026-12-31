@@ -29,7 +29,7 @@ const updated = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(
     {t(`legal.${document}.title`)}
   </h1>
   <p class="mt-2 text-sm text-muted">{t('legal.updated', { date: updated })}</p>
-  <div class="mt-8 space-y-4 leading-relaxed text-muted [&_a]:text-primary-400 [&_a:hover]:text-primary-300 [&_code]:text-foreground [&_h2]:pt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_li]:mt-1 [&_strong]:text-foreground [&_table]:w-full [&_table]:text-sm [&_td]:border-t [&_td]:border-border [&_td]:py-2 [&_td]:pr-4 [&_td]:align-top [&_th]:py-2 [&_th]:pr-4 [&_th]:text-left [&_th]:text-foreground [&_ul]:list-disc [&_ul]:pl-6">
+  <div class="mt-8 space-y-4 leading-relaxed text-muted [&_a]:text-primary-400 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-primary-300 [&_code]:text-foreground [&_h2]:pt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_li]:mt-1 [&_strong]:text-foreground [&_table]:w-full [&_table]:text-sm [&_td]:border-t [&_td]:border-border [&_td]:py-2 [&_td]:pr-4 [&_td]:align-top [&_th]:py-2 [&_th]:pr-4 [&_th]:text-left [&_th]:text-foreground [&_ul]:list-disc [&_ul]:pl-6">
     <Content />
   </div>
 </article>

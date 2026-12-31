@@ -114,7 +114,7 @@ const languageLinks = Object.entries(languages).map(([code, label]) => ({
           id="language-toggle"
           type="button"
           class="group flex items-center gap-1.5 rounded-md px-2 py-2 text-muted transition hover:bg-surface hover:text-foreground"
-          aria-label={t('nav.language')}
+          aria-label={`${t('nav.language')}: ${lang}`}
           aria-haspopup="true"
           aria-expanded="false"
           aria-controls="language-menu"

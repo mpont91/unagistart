@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import {
   test as base,
   expect,
@@ -27,7 +28,6 @@ export const test = base.extend<{
   // across the suite. The e2e API trusts one proxy hop to read it.
   // Playwright reads a fixture's dependencies from its first argument, which
   // must be an object pattern even when there are none.
-  // eslint-disable-next-line no-empty-pattern
   extraHTTPHeaders: async ({}, use) => {
     const byte = () => Math.floor(Math.random() * 256)
     await use({ 'X-Forwarded-For': `10.${byte()}.${byte()}.${byte()}` })
@@ -76,6 +76,25 @@ export { expect }
 // browser: typing into a form before that is lost when it does.
 export async function hydrated(page: Page): Promise<void> {
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0)
+}
+
+// What a machine can check of WCAG 2.1 A and AA: contrast, names, labels,
+// roles. It looks at the page as it is now, so it's called once it's loaded and
+// open at what's being checked. Soft: a test goes on to its other pages.
+export async function expectAccessible(page: Page): Promise<void> {
+  await hydrated(page)
+  await expect(page.getByTestId('skeleton')).toHaveCount(0)
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  const found = violations.flatMap(({ id, help, nodes }) =>
+    nodes.map(({ target, any }) => ({
+      rule: `${id}: ${help}`,
+      element: target.join(' '),
+      why: any[0]?.message,
+    })),
+  )
+  expect.soft(found, `accessibility of ${page.url()}`).toEqual([])
 }
 
 // Google's script stood in for: its button, "Sign in with Google", signs in

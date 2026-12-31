@@ -38,6 +38,11 @@ once (it needs sudo).
   Never CSS classes nor XPath.
 - Check a whole value (`toHaveText('0.00 €')`) where the element holds only it:
   `toContainText('0.00 €')` also takes 110.00 €.
+- Every page is in `accessibility.test.ts`, which runs axe over it
+  (`expectAccessible(page)`, from `./fixtures`). A new page is added there, and
+  so is a state worth it, such as a dialog open.
+- ESLint's Playwright rules and `no-floating-promises` watch over the tests; a
+  warning fails `make check`.
 - Before typing into a form right after the page opens, `await hydrated(page)`:
   Vue drops what's typed before it takes the page over.
 - Tests run in parallel, on a desktop and on a phone. Skip one on a project only

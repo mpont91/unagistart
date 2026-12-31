@@ -25,7 +25,12 @@ const forwardedAttributes = computed(() => {
 </script>
 
 <template>
-  <div v-bind="forwardedAttributes" :class="skeletonClasses" aria-hidden="true">
+  <div
+    v-bind="forwardedAttributes"
+    :class="skeletonClasses"
+    data-testid="skeleton"
+    aria-hidden="true"
+  >
     <slot />
   </div>
 </template>
