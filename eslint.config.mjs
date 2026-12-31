@@ -1,5 +1,6 @@
 import js from '@eslint/js'
 import eslintPluginAstro from 'eslint-plugin-astro'
+import playwright from 'eslint-plugin-playwright'
 import pluginVue from 'eslint-plugin-vue'
 import tseslint from 'typescript-eslint'
 import eslintConfigPrettier from 'eslint-config-prettier'
@@ -57,6 +58,24 @@ export default [
     files: ['apps/api/**'],
     rules: {
       '@typescript-eslint/no-empty-object-type': 'off',
+    },
+  },
+  {
+    files: ['apps/e2e/**/*.ts'],
+    ...playwright.configs['flat/recommended'],
+  },
+  {
+    // A forgotten `await` passes without checking anything; finding it takes
+    // the types.
+    files: ['apps/e2e/**/*.ts'],
+    languageOptions: { parserOptions: { projectService: true } },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+      'playwright/expect-expect': [
+        'warn',
+        { assertFunctionNames: ['expectAccessible'] },
+      ],
+      'playwright/no-skipped-test': ['warn', { allowConditional: true }],
     },
   },
   {

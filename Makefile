@@ -23,7 +23,7 @@ dev: shared/build
 
 check:
 	npx prettier --check .
-	npx eslint .
+	npx eslint . --max-warnings 0
 	@$(MAKE) --no-print-directory shared/check api/check web/check e2e/check \
 		test
 
