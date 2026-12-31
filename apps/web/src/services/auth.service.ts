@@ -10,7 +10,13 @@ import {
   userSchema,
 } from '@app/shared'
 import { apiRequest } from './api-client'
-import { clearSession, setSession, setUser, type User } from './session'
+import {
+  clearSession,
+  getUser,
+  setSession,
+  setUser,
+  type User,
+} from './session'
 import { apiLanguageFromSite } from '../helpers/locale-helper'
 import type { Language } from '../i18n'
 
@@ -87,8 +93,11 @@ export async function updateLanguage(language: Language): Promise<User> {
 // Fetches the current user with the stored bearer and refreshes the session.
 // Useful to validate the token on load.
 export async function me(): Promise<User> {
+  const before = JSON.stringify(getUser())
   const user = await apiRequest('/auth/me', userSchema, { auth: true })
-  setUser(user)
+  // Changed while waiting, such as a language just picked: this is the user
+  // from before, and storing it would undo that.
+  if (JSON.stringify(getUser()) === before) setUser(user)
   return user
 }
 
