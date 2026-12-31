@@ -32,8 +32,12 @@ once (it needs sudo).
   (the product's own data) is set up in `apps/api/tests/e2e/server.ts`, with
   fixed figures, so a test asserts the exact value the user reads.
 - Find elements as a user does: by role and visible name (`getByRole`,
-  `getByLabel`), scoped to the list item or section they're in. No CSS classes,
-  no test ids.
+  `getByLabel`), scoped to the list item or section they're in. That also checks
+  that the name and the label are there. When nothing a user perceives finds it
+  without depending on how the page is nested, a `data-testid` (`getByTestId`).
+  Never CSS classes nor XPath.
+- Check a whole value (`toHaveText('0.00 €')`) where the element holds only it:
+  `toContainText('0.00 €')` also takes 110.00 €.
 - Before typing into a form right after the page opens, `await hydrated(page)`:
   Vue drops what's typed before it takes the page over.
 - Tests run in parallel, on a desktop and on a phone. Skip one on a project only
